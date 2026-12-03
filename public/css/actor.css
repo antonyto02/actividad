@@ -209,9 +209,9 @@ body[data-modo="ahora"] .etiqueta.ahora { margin-top: 6vh; }
 #tecleo.escribiendo .cursor { animation: none; }
 @keyframes parpadeo { 50% { opacity: 0; } }
 body.con-tecleo { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
-/* En el iPad es un área grande para picarle como si fuera el teclado. */
-body.tactil #tecleo { min-height: 30vh; align-items: flex-start; padding-top: 22px; }
-body.tactil.con-tecleo { padding-bottom: calc(33vh + env(safe-area-inset-bottom)); }
+/* En el iPad es una franja baja para picarle como si fuera el teclado, sin tapar el guion. */
+body.tactil #tecleo { min-height: 120px; align-items: flex-start; padding-top: 22px; }
+body.tactil.con-tecleo { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
 
 .sin-rol { display: flex; flex-direction: column; gap: 4px; padding: 40px 0; }
 .sin-rol a { color: var(--texto); font-size: 22px; padding: 12px 0; text-decoration: none; }
