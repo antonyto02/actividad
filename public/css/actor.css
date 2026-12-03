@@ -188,7 +188,6 @@ body[data-modo="ahora"] .etiqueta.ahora { margin-top: 6vh; }
   background: #efebe4; border: 0; border-radius: 12px; padding: 14px 10px;
 }
 
-#despertar { margin: 28px 0 0; text-align: center; color: var(--gris); font-size: 14px; }
 
 /* ------------------------------------------------------------ campo para simular que escriben (no escribe nada) */
 #tecleo {

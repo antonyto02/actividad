@@ -298,21 +298,18 @@ document.addEventListener('click', (ev) => {
   if (accion) socket.emit('control', { clave, accion: accion.dataset.accion });
 });
 
-// ---------------------------------------------------------------- pantalla encendida (solo funciona con https)
+// ---------------------------------------------------------------- pantalla encendida, sin avisos (solo funciona con https)
 let candado = null;
 async function mantenerEncendida() {
   try {
     candado = await navigator.wakeLock.request('screen');
-    return true;
   } catch {
-    return false;
+    candado = null;
   }
 }
 if ('wakeLock' in navigator) {
-  $('#despertar').hidden = false;
-  window.addEventListener('pointerdown', async () => {
-    if (await mantenerEncendida()) $('#despertar').hidden = true;
-  }, { once: true });
+  mantenerEncendida();
+  window.addEventListener('pointerdown', () => { if (!candado) mantenerEncendida(); });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && candado) mantenerEncendida();
   });
