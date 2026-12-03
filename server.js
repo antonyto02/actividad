@@ -20,7 +20,8 @@ app.get('/', (_req, res) => res.sendFile(join(DIR, 'public/proyector.html')));
 app.use(express.static(join(DIR, 'public'), { index: false }));
 app.use('/vendor/three', express.static(join(DIR, 'node_modules/three')));
 app.get('/guion', (_req, res) => res.sendFile(join(DIR, 'public/elegir.html')));
-app.get('/imprimir', (_req, res) => res.sendFile(join(DIR, 'public/imprimir.html')));
+app.get('/offline', (_req, res) => res.sendFile(join(DIR, 'public/offline.html')));
+app.get('/imprimir', (_req, res) => res.redirect('/offline'));
 for (const rol of ROLES) app.get(`/${rol}`, (_req, res) => res.sendFile(join(DIR, 'public/actor.html')));
 
 let estado = estadoInicial();
