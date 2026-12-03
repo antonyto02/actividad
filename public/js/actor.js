@@ -29,38 +29,14 @@ document.title = `${persona.nombre} · Guion`;
 
 // ---------------------------------------------------------------- campo para simular que trabajan
 // Reyes y Jose escriben en su laptop e Idaly teclea en su iPad mientras leen lo que sigue.
-// No se escribe nada: no es un input real, así que no se abre el teclado del iPad (se dibuja uno falso).
+// No se escribe nada: no es un input real, así que tampoco se abre el teclado en el iPad.
 const tecleo = $('#tecleo');
 const conTeclado = matchMedia('(hover: hover) and (pointer: fine)').matches; // laptop: sí · iPad o celular: no
 // Celular: pantalla táctil chica (el lado corto mide menos de 600 px; un iPad mide 744 o más). En celular no aparece nada.
 const esCelular = !conTeclado && Math.min(screen.width, screen.height) < 600;
 const usaTecleo = !esAntonio && !esCelular;
-// En el iPad se dibuja un teclado como el de iOS: las teclas se hunden al tocarlas, pero no escriben nada.
-const FILAS_TECLADO = [
-  [...'qwertyuiop', ['⌫', 1.5, 'gris']],
-  [['', 0.4, 'hueco'], ...'asdfghjklñ', ['intro', 1.1, 'gris']],
-  [['⇧', 1.25, 'gris'], ...'zxcvbnm,.', ['⇧', 1.25, 'gris']],
-  [['.?123', 1.5, 'gris'], ['', 8.5], ['.?123', 1.5, 'gris']],
-];
-function dibujarTeclado() {
-  tecleo.replaceChildren(...FILAS_TECLADO.map((fila) => {
-    const div = document.createElement('div');
-    div.className = 'fila';
-    for (const t of fila) {
-      const [texto, ancho = 1, tipo = ''] = Array.isArray(t) ? t : [t];
-      const tecla = document.createElement('span');
-      tecla.className = `tecla ${tipo}`;
-      tecla.textContent = texto;
-      tecla.style.flexGrow = ancho;
-      div.append(tecla);
-    }
-    return div;
-  }));
-}
-
 if (usaTecleo) {
-  if (conTeclado) tecleo.querySelector('span').textContent = 'Escribe aquí';
-  else dibujarTeclado();
+  tecleo.querySelector('span').textContent = 'Aquí puedes simular que estás escribiendo';
   document.body.classList.toggle('tactil', !conTeclado);
   let quieto = 0;
   const escribiendo = () => {
@@ -75,21 +51,7 @@ if (usaTecleo) {
     escribiendo();
   }, true);
   window.addEventListener('keyup', (ev) => { if (ev.key === ' ' || ev.key === 'Enter') ev.preventDefault(); }, true);
-  tecleo.addEventListener('pointerdown', (ev) => {
-    ev.preventDefault();
-    escribiendo();
-    const tecla = ev.target.closest('.tecla:not(.hueco)');
-    if (!tecla) return;
-    tecla.classList.add('presionada');
-    const soltar = (e) => {
-      if (e.pointerId !== ev.pointerId) return;
-      tecla.classList.remove('presionada');
-      window.removeEventListener('pointerup', soltar);
-      window.removeEventListener('pointercancel', soltar);
-    };
-    window.addEventListener('pointerup', soltar);
-    window.addEventListener('pointercancel', soltar);
-  });
+  tecleo.addEventListener('pointerdown', (ev) => { ev.preventDefault(); escribiendo(); });
 }
 
 // Solo aparece cuando los actores están actuando: no en las pausas, votaciones, narraciones ni en la llamada propia.
