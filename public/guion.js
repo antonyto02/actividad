@@ -25,7 +25,7 @@ export const OPCIONES = {
   actitud: { pregunta: '¿Qué carta elige su personaje?' },
   // Soluciones del equipo, no de un personaje. Cada una dice qué se hace y qué cuesta.
   v2: {
-    pregunta: '¿Cómo lo resuelven?',
+    pregunta: '¿Qué hace el equipo?',
     opciones: {
       A: { titulo: 'Aceptar, pero organizados', texto: 'Decirle que sí al cliente, pero repartiendo las noches entre los tres, a cambio de otra semana de desvelos sin pago: dirección no autoriza horas extra.' },
       B: { titulo: 'Negociar con el cliente', texto: 'Entregar una parte el viernes y el resto en dos semanas, pero en horario normal y con pruebas, a cambio de darle al cliente un descuento que sale del bono del equipo.' },
@@ -392,46 +392,19 @@ export const PASOS = [
     aviso: 'BREAKPOINT. No te muevas hasta el final.',
     lineas: [
       R('“Breakpoint.”'),
-      R('“El mismo problema regresó. Ahora ya no son abogados: son el equipo. Cada sección, en una frase: ¿qué tendría que hacer el equipo? Empezamos con la sección de Idaly.”'),
-    ],
-  },
-  {
-    id: 'e2-analisis',
-    titulo: 'Propuestas por sección',
-    escena: { modo: 'dia', camara: 'juntas' },
-    overlay: { tipo: 'cronometro' },
-    congelado: true,
-    aviso: 'Propuestas. Sigues en pausa.',
-    cronometro: {
-      etiqueta: 'Propuesta',
-      secciones: [{ quien: 'IDALY' }, { quien: 'JOSE' }, { quien: 'REYES' }],
-    },
-    lineas: [
-      N('Repite en voz alta la idea de cada sección, para que todos la tengan presente.'),
-    ],
-  },
-  {
-    id: 'e2-discusion',
-    titulo: 'Discusión de todo el salón',
-    escena: { modo: 'dia', camara: 'juntas' },
-    overlay: { tipo: 'pregunta', texto: 'Ahora ustedes son el equipo. ¿Qué hacen?' },
-    congelado: true,
-    aviso: 'Discusión del salón. Sigues en pausa.',
-    lineas: [
-      R('“Ya escuchamos a las tres secciones. Ahora todos juntos: ¿qué hace este equipo?”'),
-      N('Modera 1 o 2 minutos. Junta las ideas que se repiten y pasa a la votación.'),
     ],
   },
   {
     id: 'v2',
     titulo: 'Votación de la solución',
     escena: { modo: 'dia', camara: 'juntas' },
-    overlay: { tipo: 'votacion' },
+    // En el proyector sale primero la frase y a los 3 segundos las tres cartas.
+    overlay: { tipo: 'votacion', antes: 'Ahora el salón decide qué hace el equipo.' },
     votacion: 'v2',
     congelado: true,
     aviso: 'Votación final. Cuando Antonio elija, aquí te sale tu final.',
     lineas: [
-      R('“Escuchamos tres propuestas. Estas son tres formas de resolverlo, y ninguna sale gratis: cada una tiene un costo. ¿Cuál se parece más a lo que proponen? Levanten la mano.”'),
+      R('“Ahora el salón decide qué hace el equipo. Estas son las tres opciones, y ninguna sale gratis: cada una tiene un costo. ¿Cuál eligen? Levanten la mano.”'),
       N('Cuenta manos y haz clic en la opción que ganó.'),
     ],
   },

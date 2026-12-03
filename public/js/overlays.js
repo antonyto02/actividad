@@ -407,7 +407,9 @@ const TIPOS = {
 
   votacion(paso, _estado, ctx) {
     const v = OPCIONES[paso.votacion];
-    const el = h('div', 'ov ov-votacion', `
+    const antes = paso.overlay.antes; // frase que sale sola 3 segundos antes de las cartas
+    const el = h('div', `ov ov-votacion${antes ? ' con-antes' : ''}`, `
+      ${antes ? `<h2 class="antes">${antes}</h2>` : ''}
       <h2>${v.pregunta}</h2>
       <div class="opciones">${Object.entries(v.opciones).map(([letra, o], n) => `
         <button class="opcion" data-letra="${letra}" style="--n:${n}${o.personaje ? `; --pc:${PERSONAJES[o.personaje].color}` : ''}">
@@ -417,7 +419,14 @@ const TIPOS = {
           <p>${o.texto}</p>
         </button>`).join('')}</div>`);
     const botones = [...el.querySelectorAll('.opcion')];
-    [0, 1, 2].forEach((n) => audio.nota(n + 1, 0.2 + n * 0.15));
+    const sonarCartas = () => [0, 1, 2].forEach((n) => audio.nota(n + 1, 0.2 + n * 0.15));
+    let espera = 0;
+    if (antes) {
+      audio.amplio(0.2);
+      espera = setTimeout(() => { el.classList.remove('con-antes'); sonarCartas(); }, 3000);
+    } else {
+      sonarCartas();
+    }
     if (ctx.puedeControlar) {
       el.classList.add('controlable');
       botones.forEach((b) => b.addEventListener('click', () => ctx.control('votar', { votacion: paso.votacion, opcion: b.dataset.letra })));
@@ -433,6 +442,7 @@ const TIPOS = {
         botones.forEach((b) => b.classList.toggle('elegida', b.dataset.letra === voto));
         if (voto) audio.elegir();
       },
+      destruir: () => clearTimeout(espera),
     };
   },
 

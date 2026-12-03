@@ -380,6 +380,8 @@ body[data-overlay="alertas"] #hora { top: 3vh; font-size: clamp(24px, 2.2vw, 44p
 /* votación */
 .ov-votacion { flex-direction: column; gap: 6vh; }
 .ov-votacion h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 5.6vw, 110px); margin: 0; color: #fff; }
+.ov-votacion h2.antes { font-size: clamp(56px, 7vw, 130px); text-align: center; animation: subir 1.2s 0.2s both; }
+.ov-votacion:not(.con-antes) .antes, .con-antes > h2:not(.antes), .con-antes .opciones { display: none; }
 .opciones { display: flex; gap: 2.2vw; width: 92vw; }
 .opcion {
   flex: 1;
