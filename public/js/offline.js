@@ -24,17 +24,20 @@ function condicion(cuando) {
   return 'Cartas: ' + ACTORES.filter((k) => cuando['a' + k]).map((k) => `${nombre(k)} ${CARTA[cuando['a' + k]]}`).join(' · ');
 }
 
+// Cada texto lleva el color de quien lo dice; los de "¿Quién eres?" se resaltan.
+const de = (quien) => `data-quien="${quien}" style="--t:${PERSONAJES[quien].tinta}"`;
+
 function linea(l, paso) {
   // Solo se marca la condición cuando cambia una línea suelta (por ejemplo, el cierre según el culpable).
   const cond = l.cuando && !paso.cuando ? `<span class="cond">[${esc(condicion(l.cuando))}]</span> ` : '';
-  if (l.tipo === 'linea') return `<p class="l"><b>${esc(nombre(l.quien).toUpperCase())}:</b>${cond}${esc(l.texto)}</p>`;
-  if (l.tipo === 'narra') return `<p class="l"><b>ANTONIO:</b>${cond}${esc(l.texto)}</p>`;
+  if (l.tipo === 'linea') return `<p class="l" ${de(l.quien)}><b>${esc(nombre(l.quien).toUpperCase())}:</b>${cond}${esc(l.texto)}</p>`;
+  if (l.tipo === 'narra') return `<p class="l" ${de('ANTONIO')}><b>ANTONIO:</b>${cond}${esc(l.texto)}</p>`;
   if (l.tipo === 'acotacion') return `<p class="acot">(${esc(l.texto)})</p>`;
-  if (l.tipo === 'nota') return `<p class="nota">Nota para Antonio: ${esc(l.texto)}</p>`;
-  if (l.tipo === 'mimica') return `<p class="acot">(${esc(nombre(l.quien))}, sin hablar: ${esc(l.texto)})</p>`;
+  if (l.tipo === 'nota') return `<p class="nota" ${de('ANTONIO')}>Nota para Antonio: ${esc(l.texto)}</p>`;
+  if (l.tipo === 'mimica') return `<p class="acot" ${de(l.quien)}>(${esc(nombre(l.quien))}, sin hablar: ${esc(l.texto)})</p>`;
   if (l.tipo === 'llamada') {
-    if (l.indicacion) return `<p class="acot">(${esc(nombre(l.quien))} contesta el teléfono. ${esc(l.indicacion)})</p>`;
-    return `<p class="l"><b>${esc(nombre(l.quien).toUpperCase())}</b> <i>(al teléfono${l.modo === 'saliente' ? ', llama al cliente' : ''})</i>: ${esc(l.texto)}</p>`;
+    if (l.indicacion) return `<p class="acot" ${de(l.quien)}>(${esc(nombre(l.quien))} contesta el teléfono. ${esc(l.indicacion)})</p>`;
+    return `<p class="l" ${de(l.quien)}><b>${esc(nombre(l.quien).toUpperCase())}</b> <i>(al teléfono${l.modo === 'saliente' ? ', llama al cliente' : ''})</i>: ${esc(l.texto)}</p>`;
   }
   return '';
 }
@@ -45,7 +48,7 @@ function cronometro(paso) {
     return `<p class="nota">Orden: ${c.secciones.map((s) => `sección de ${esc(nombre(s.quien))}`).join(', ')}.</p>`;
   }
   return c.secciones.map((s) => `
-    <h3>Abogados de ${esc(nombre(s.quien))} <span class="meta">· ${esc(PERSONAJES[s.quien].rol)}</span></h3>
+    <h3 style="color:${PERSONAJES[s.quien].tinta}">Abogados de ${esc(nombre(s.quien))} <span class="meta">· ${esc(PERSONAJES[s.quien].rol)}</span></h3>
     ${s.pista ? `<p class="nota">Pista: ${esc(s.pista)}</p>` : ''}
     <ul>${Object.entries(s.opciones).map(([k, o]) => `<li><b>${CARTA[k] === 'admite' ? 'Admite' : 'Defiende'}:</b> ${esc(o.titulo)}</li>`).join('')}</ul>`).join('');
 }
@@ -90,7 +93,9 @@ for (const paso of PASOS) {
 $('#guion').innerHTML = `
   <p class="sobre">Sociodrama · Guion offline</p>
   <h1>El deploy del viernes</h1>
-  <table class="reparto">${['ANTONIO', ...ACTORES].map((k) => `<tr><td><b>${esc(nombre(k))}</b></td><td>${esc(PERSONAJES[k].rol)}</td></tr>`).join('')}</table>
+  <p class="nota">¿Quién eres? Se resaltan tus textos.</p>
+  <div class="selector quien" data-elige="yo">${[...ACTORES, 'ANTONIO'].map((k) =>
+    `<button data-valor="${k}" style="--t:${PERSONAJES[k].tinta}"><b>${esc(nombre(k))}</b><span>${esc(PERSONAJES[k].rol)}</span></button>`).join('')}</div>
 
   ${antes.map((p, i) => (p.titulo.startsWith('Escena 1') && !antes[i - 1]?.titulo.startsWith('Escena 1')
     ? '<h2 class="salto">Escena 1 · El deploy</h2>' : '') + pintarPaso(p)).join('')}
@@ -110,11 +115,18 @@ $('#guion').innerHTML = `
 
   ${despues.map(pintarPaso).join('')}`;
 
+// Resaltado de "¿Quién eres?": una regla por personaje.
+const resaltado = document.createElement('style');
+resaltado.textContent = ['ANTONIO', ...ACTORES].map((k) => `body[data-yo="${k}"] [data-quien="${k}"]`).join(',\n')
+  + ' { background: color-mix(in srgb, var(--t) 14%, #fff); box-shadow: inset 4px 0 0 var(--t); }';
+document.head.append(resaltado);
+
 // ---------------------------------------------------------------- lo que eligieron (se guarda por si recargan)
 const guardado = (que) => { try { return localStorage.getItem('offline-' + que); } catch { return null; } };
-const eleccion = { caso: guardado('caso'), final: guardado('final') };
+const eleccion = { yo: guardado('yo'), caso: guardado('caso'), final: guardado('final') };
 
 function pintarEleccion() {
+  document.body.dataset.yo = eleccion.yo || '';
   for (const b of document.querySelectorAll('.selector button')) {
     b.classList.toggle('activo', eleccion[b.parentElement.dataset.elige] === b.dataset.valor);
   }
@@ -132,8 +144,9 @@ document.addEventListener('click', (ev) => {
   const b = ev.target.closest('.selector button');
   if (!b) return;
   const que = b.parentElement.dataset.elige;
-  eleccion[que] = b.dataset.valor;
-  try { localStorage.setItem('offline-' + que, b.dataset.valor); } catch { /* sin espacio: igual funciona */ }
+  // "¿Quién eres?" se quita tocándolo otra vez; el caso y el final solo se cambian.
+  eleccion[que] = que === 'yo' && eleccion.yo === b.dataset.valor ? '' : b.dataset.valor;
+  try { localStorage.setItem('offline-' + que, eleccion[que]); } catch { /* sin espacio: igual funciona */ }
   pintarEleccion();
 });
 pintarEleccion();
