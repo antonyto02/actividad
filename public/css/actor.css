@@ -209,9 +209,32 @@ body[data-modo="ahora"] .etiqueta.ahora { margin-top: 6vh; }
 #tecleo.escribiendo .cursor { animation: none; }
 @keyframes parpadeo { 50% { opacity: 0; } }
 body.con-tecleo { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
-/* En el iPad es un área grande para picarle como si fuera el teclado. */
-body.tactil #tecleo { min-height: 30vh; align-items: flex-start; padding-top: 22px; }
-body.tactil.con-tecleo { padding-bottom: calc(33vh + env(safe-area-inset-bottom)); }
+/* En el iPad: un teclado como el de iOS (modo claro) que no escribe nada. */
+body.tactil #tecleo {
+  --alto-tecla: 54px;
+  display: flex; flex-direction: column; gap: 9px;
+  max-width: none;
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+  background: #d2d5db; border-top: 0;
+  cursor: default;
+}
+body.tactil #tecleo[hidden] { display: none; }
+#tecleo .fila { display: flex; }
+#tecleo .tecla {
+  flex: 1 1 0; min-width: 0; margin: 0 3px;
+  height: var(--alto-tecla);
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 7px;
+  background: #fff; color: #000;
+  box-shadow: 0 1px 0 #8a8b8f;
+  font: 400 25px/1 -apple-system, system-ui, sans-serif;
+  user-select: none; -webkit-user-select: none;
+}
+#tecleo .tecla.gris { background: #abb0ba; font-size: 17px; }
+#tecleo .tecla.hueco { margin: 0; background: none; box-shadow: none; }
+#tecleo .tecla.presionada { background: #abb0ba; }
+#tecleo .tecla.gris.presionada { background: #fff; }
+body.tactil.con-tecleo { padding-bottom: calc(4 * 54px + 3 * 9px + 16px + 24px + env(safe-area-inset-bottom)); }
 
 .sin-rol { display: flex; flex-direction: column; gap: 4px; padding: 40px 0; }
 .sin-rol a { color: var(--texto); font-size: 22px; padding: 12px 0; text-decoration: none; }
