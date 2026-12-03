@@ -32,7 +32,10 @@ document.title = `${persona.nombre} · Guion`;
 // No se escribe nada: no es un input real, así que tampoco se abre el teclado en el iPad.
 const tecleo = $('#tecleo');
 const conTeclado = matchMedia('(hover: hover) and (pointer: fine)').matches; // laptop: sí · iPad o celular: no
-if (!esAntonio) {
+// Celular: pantalla táctil chica (el lado corto mide menos de 600 px; un iPad mide 744 o más). En celular no aparece nada.
+const esCelular = !conTeclado && Math.min(screen.width, screen.height) < 600;
+const usaTecleo = !esAntonio && !esCelular;
+if (usaTecleo) {
   tecleo.querySelector('span').textContent = conTeclado ? 'Escribe aquí' : 'Simula que estás tecleando';
   document.body.classList.toggle('tactil', !conTeclado);
   let quieto = 0;
@@ -58,7 +61,7 @@ function actualizarTecleo() {
   const miLlamada = llamada.t?.quien === yo && estado.sub <= llamada.k && estado.llamada !== 'terminada';
   const actuan = !paso.congelado && !paso.votacion && !paso.cronometro
     && lineasVisibles(paso, estado.votos).some((l) => l.quien && l.quien !== 'ANTONIO');
-  const ver = actuan && !miLlamada;
+  const ver = usaTecleo && actuan && !miLlamada;
   tecleo.hidden = !ver;
   document.body.classList.toggle('con-tecleo', ver);
 }
