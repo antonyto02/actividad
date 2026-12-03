@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf9f5">
+  <title>Guion · El deploy del viernes</title>
+  <link rel="stylesheet" href="/css/actor.css">
+</head>
+<body>
+  <header>
+    <strong id="nombre"></strong>
+    <span id="conexion"></span>
+    <p id="escena"></p>
+  </header>
+
+  <section id="extra"></section>
+  <main id="lineas"></main>
+
+  <nav id="controles" hidden>
+    <button data-accion="parte-anterior">‹ Parte anterior</button>
+  </nav>
+
+  <div id="despertar" hidden>Toca la pantalla para que no se apague</div>
+
+  <!-- Campo para simular que trabajan. No es un input: no escribe nada y no abre el teclado. -->
+  <div id="tecleo" hidden><i class="cursor"></i><span></span></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/actor.js"></script>
+</body>
+</html>

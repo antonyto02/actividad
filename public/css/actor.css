@@ -1,0 +1,267 @@
+:root {
+  --texto: #1f1d1a;
+  --gris: #8a857d;
+  --linea: #e8e3da;
+  --papel: #fbf9f5;
+  --tinta: #4a4a4a;
+  --fondo: var(--papel);
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-family: var(--sans);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--papel); }
+body {
+  margin: 0 auto;
+  max-width: 640px;
+  min-height: 100dvh;
+  background: var(--fondo);
+  color: var(--texto);
+  padding: 0 22px calc(32px + env(safe-area-inset-bottom));
+  font-size: 18px;
+  line-height: 1.5;
+  transition: background-color 0.45s ease;
+}
+body[data-modo="prepara"] { --fondo: color-mix(in srgb, var(--tinta) 11%, #fffdf9); }
+body[data-modo="ahora"] { --fondo: color-mix(in srgb, var(--tinta) 24%, #fffdf9); }
+body[data-modo="congelado"] { --fondo: #edf0f3; }
+body.con-controles { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+/* ------------------------------------------------------------ avatar */
+.av {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--t);
+  color: #fff;
+  font: 600 15px/1 var(--sans);
+}
+
+/* ------------------------------------------------------------ cabecera */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16px + env(safe-area-inset-top)) 0 12px;
+  background: var(--fondo);
+  transition: background-color 0.45s ease;
+}
+#nombre { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; color: var(--tinta); }
+#nombre .av { width: 38px; height: 38px; font-size: 18px; }
+#escena {
+  flex-basis: 100%;
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+#conexion { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #c8c3ba; }
+#conexion.si { background: #3a9a5c; }
+#conexion.no {
+  width: 19px; height: 17px; border-radius: 0; background: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 21'%3E%3Cpath d='M12 1 23 20H1z' fill='%23f2b705' stroke='%23c99600' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M12 8v5.5' stroke='%231b1b1b' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='16.6' r='1.3' fill='%231b1b1b'/%3E%3C/svg%3E");
+  background-size: contain; background-repeat: no-repeat;
+}
+
+/* ------------------------------------------------------------ actor */
+#lineas { padding-top: 26px; }
+
+.estado { margin: 16vh 0 0; text-align: center; font: 400 44px/1.1 var(--serif); color: #b4aea4; }
+body[data-modo="congelado"] .estado { color: #5d6b7a; }
+.habla { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 0; font-size: 16px; color: var(--gris); }
+.habla .av { width: 26px; height: 26px; font-size: 13px; }
+
+.etiqueta { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); }
+.etiqueta.ahora { font-size: 15px; color: var(--tinta); }
+.numero { margin: -4px 0 18px; font: 400 96px/1 var(--serif); color: var(--tinta); }
+
+.pie { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 16px; }
+.pie .av { width: 26px; height: 26px; font-size: 13px; margin-top: 2px; opacity: 0.85; }
+.pie .quien { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); }
+.pie p { margin: 1px 0 0; color: #6f6a62; font-size: 17px; line-height: 1.4; }
+
+.mi-linea {
+  margin: 22px 0 14px;
+  font: 400 30px/1.25 var(--serif);
+  color: var(--texto);
+}
+body[data-modo="ahora"] .mi-linea { margin-top: 14px; font-size: 34px; }
+body[data-modo="ahora"] .etiqueta.ahora { margin-top: 6vh; }
+
+.acotacion { margin: 10px 0 0; font-style: italic; color: var(--gris); font-size: 16px; }
+.nota { margin: 10px 0 0; font-size: 15px; color: #7a6420; }
+
+/* ------------------------------------------------------------ Antonio: lista para palomear */
+.turnos { list-style: none; margin: 0 -12px; padding: 0 0 75vh; }
+.turnos li {
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  align-items: flex-start;
+  border-radius: 14px;
+  scroll-margin-top: 118px;
+  transition: background-color 0.3s ease;
+}
+.turnos .marca {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--t);
+  color: #fff;
+  font: 600 14px/1 var(--sans);
+}
+.turnos .quien { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t); }
+.turnos p { margin: 2px 0 0; font-size: 16px; line-height: 1.4; color: #5f5a52; }
+.turnos .acotacion { font-size: 14px; }
+.turnos li > div { flex: 1; min-width: 0; }
+.turnos li.dicha .marca { opacity: 0.35; }
+.check {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  margin: -4px -2px 0 0;
+  border: 2px dashed #e2dccf;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font: 700 24px/1 var(--sans);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.turnos li.dicha .check { border: 2px solid #3a9a5c; background: #3a9a5c; }
+.turnos li.actual .check {
+  width: 58px;
+  height: 58px;
+  margin-top: -8px;
+  border: 3px solid var(--t);
+  background: #fff;
+  color: color-mix(in srgb, var(--t) 40%, #fff);
+  animation: llamar 1.6s ease-out infinite;
+}
+.turnos li.actual .check::before { content: "✓"; }
+@keyframes llamar {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--t) 50%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 16px transparent; }
+}
+.turnos li.dicha .quien, .turnos li.dicha p { color: #bdb7ad; }
+.turnos li.actual { background: color-mix(in srgb, var(--t) 14%, #fffdf9); }
+.turnos li.actual p { color: var(--texto); font: 400 21px/1.35 var(--serif); }
+.turnos li.mia:not(.dicha) p { color: var(--texto); }
+
+.votar { display: flex; gap: 10px; margin: 10px 0 20px; }
+.votar button {
+  flex: 1;
+  font: 400 30px/1 var(--serif);
+  padding: 16px 0;
+  border: 0;
+  border-radius: 14px;
+  background: #efebe4;
+  color: var(--texto);
+}
+.votar button.activo { background: var(--texto); color: #fff; }
+
+/* ------------------------------------------------------------ controles */
+#controles {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; align-items: center; gap: 10px;
+  max-width: 640px; margin: 0 auto;
+  padding: 10px 22px calc(12px + env(safe-area-inset-bottom));
+  background: var(--fondo);
+}
+#controles[hidden] { display: none; }
+#controles button {
+  flex: 1;
+  font: inherit; font-size: 16px; color: var(--gris);
+  background: #efebe4; border: 0; border-radius: 12px; padding: 14px 10px;
+}
+
+#despertar { margin: 28px 0 0; text-align: center; color: var(--gris); font-size: 14px; }
+
+/* ------------------------------------------------------------ campo para simular que escriben (no escribe nada) */
+#tecleo {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 8;
+  display: flex; align-items: center; gap: 3px;
+  max-width: 640px; margin: 0 auto;
+  padding: 18px 22px calc(20px + env(safe-area-inset-bottom));
+  background: var(--fondo);
+  border-top: 1px solid var(--linea);
+  font-size: 17px; color: #b4aea4;
+  cursor: text;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* picarle rápido no hace zoom en el iPad */
+  transition: background-color 0.45s ease;
+}
+#tecleo[hidden] { display: none; }
+#tecleo .cursor { flex: none; width: 2px; height: 1.25em; background: var(--tinta); animation: parpadeo 1.05s steps(1) infinite; }
+#tecleo.escribiendo .cursor { animation: none; }
+@keyframes parpadeo { 50% { opacity: 0; } }
+body.con-tecleo { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+/* En el iPad es un área grande para picarle como si fuera el teclado. */
+body.tactil #tecleo { min-height: 30vh; align-items: flex-start; padding-top: 22px; }
+body.tactil.con-tecleo { padding-bottom: calc(33vh + env(safe-area-inset-bottom)); }
+
+.sin-rol { display: flex; flex-direction: column; gap: 4px; padding: 40px 0; }
+.sin-rol a { color: var(--texto); font-size: 22px; padding: 12px 0; text-decoration: none; }
+
+.mi-linea.mimica { font-style: italic; }
+.acotacion { color: var(--tinta); font-weight: 500; }
+
+/* "Te toca en": quién habla ahora, el pie y tu frase en espera */
+.pie .quien em {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 10px;
+  font-style: normal; font-weight: 600; letter-spacing: 0.06em; color: #3a9a5c;
+}
+.pie .quien em i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: vivo 1.2s ease-in-out infinite; }
+@keyframes vivo { 50% { opacity: 0.25; } }
+.pie p strong { color: var(--texto); font-weight: 600; }
+.pie.en-curso p { color: #4d4840; }
+.entrada { margin: 26px 0 0; font-size: 15px; font-weight: 600; color: var(--tinta); }
+.mi-linea.en-espera { margin-top: 8px; color: color-mix(in srgb, var(--texto) 55%, var(--fondo)); }
+
+/* llamada en el celular del actor */
+.llama-quien { margin: 4px 0 0; font: 400 34px/1.2 var(--serif); color: var(--texto); }
+.btn-llamada {
+  display: block;
+  width: 100%;
+  margin: 34px 0 0;
+  padding: 22px 0;
+  border: 0;
+  border-radius: 999px;
+  font: 600 22px/1 var(--sans);
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-llamada.contestar { background: #3a9a5c; }
+.btn-llamada.colgar { background: #c4473f; }
+.btn-llamada.suena { animation: timbre 1.2s ease-in-out infinite; }
+@keyframes timbre {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(58, 154, 92, 0.5); }
+  60% { box-shadow: 0 0 0 18px rgba(58, 154, 92, 0); }
+}
+
+/* actitud por sección */
+.actitud-botones { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.actitud-botones button {
+  padding: 14px 14px; border: 0; border-radius: 12px; text-align: left;
+  background: #efebe4; color: var(--texto); font: 500 16px/1.3 var(--sans);
+}
+.actitud-botones button b { margin-right: 6px; }
+.actitud-botones button.activo { background: var(--t); color: #fff; }
+.eligio { margin: 10px 0 0; font-size: 15px; color: var(--gris); }
+.eligio b { color: var(--tinta); }
+.votar { flex-wrap: wrap; }
+.votar button { min-width: 22%; font-size: 24px; }

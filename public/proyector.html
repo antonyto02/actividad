@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El deploy del viernes · Proyector</title>
+  <link rel="stylesheet" href="/css/proyector.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-overlay="titulo">
+  <canvas id="escena"></canvas>
+  <div id="vineta"></div>
+  <div id="barras"><i></i><i></i></div>
+  <div id="hora"></div>
+  <div id="capa"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/proyector.js"></script>
+</body>
+</html>
